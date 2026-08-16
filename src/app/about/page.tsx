@@ -24,7 +24,7 @@ export default async function AboutPage() {
             download
             className="self-start rounded border border-zinc-300 px-3 py-1 text-sm hover:border-zinc-500 dark:border-zinc-700 dark:hover:border-zinc-400"
           >
-            Download résumé (PDF)
+            Download resume (PDF)
           </a>
         )}
       </header>

@@ -20,8 +20,12 @@ function byNewestFirst(a: PostSummary, b: PostSummary): number {
 }
 
 export function getSlugs(domain: Domain): string[] {
+  const domainRoot = path.join(contentRoot, domain);
+  if (!fs.existsSync(domainRoot)) {
+    return [];
+  }
   return fs
-    .readdirSync(path.join(contentRoot, domain))
+    .readdirSync(domainRoot)
     .filter((file) => file.endsWith(".md"))
     .map((file) => file.replace(/\.md$/, ""));
 }

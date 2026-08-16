@@ -14,6 +14,9 @@ export default function HomePage() {
         <Link href="/projects/" className="font-medium hover:underline">
           Projects →
         </Link>
+        <Link href="/about/" className="font-medium hover:underline">
+          About →
+        </Link>
       </nav>
     </div>
   );

@@ -11,6 +11,16 @@ export type ParsedPost = {
   body: string;
 };
 
+export type PageMeta = {
+  title: string;
+  description: string;
+};
+
+export type ParsedPage = {
+  meta: PageMeta;
+  body: string;
+};
+
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 function requireNonEmptyString(
@@ -44,6 +54,21 @@ export function parsePost(fileContents: string, source: string): ParsedPost {
     meta: {
       title: requireNonEmptyString(data.title, "title", source),
       date: requireIsoDate(data.date, source),
+      description: requireNonEmptyString(
+        data.description,
+        "description",
+        source,
+      ),
+    },
+    body: content,
+  };
+}
+
+export function parsePage(fileContents: string, source: string): ParsedPage {
+  const { data, content } = matter(fileContents);
+  return {
+    meta: {
+      title: requireNonEmptyString(data.title, "title", source),
       description: requireNonEmptyString(
         data.description,
         "description",
